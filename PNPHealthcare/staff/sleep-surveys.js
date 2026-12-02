@@ -10,6 +10,50 @@ const previewTeams = {"t1": {"title": "T1", "person": "선수", "logos": ["asset
   const heading = document.getElementById('sleep-preview-title');
   let launchButton = null;
 
+  function installFearxSurvey() {
+    if (workspace.hidden || view.querySelector('[data-sleep-live="fearx"]')) return;
+    const team = window.PNP_PORTAL_DATA?.teams?.find(entry => entry.id === 'fearx');
+    if (typeof team?.sleepSurveyUrl !== 'string') return;
+    let url;
+    try {
+      url = new URL(team.sleepSurveyUrl);
+    } catch {
+      return;
+    }
+    if (url.origin !== 'https:' + '//script.google.com' || url.username || url.password ||
+        url.search || url.hash || !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname)) return;
+
+    const link = document.createElement('a');
+    link.className = 'staff-sleep-card';
+    link.dataset.sleepLive = 'fearx';
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const title = document.createElement('span');
+    title.className = 'sleep-card-name';
+    title.textContent = '피어엑스';
+    const action = document.createElement('span');
+    action.className = 'sleep-card-action';
+    action.textContent = '기존 수면설문 열기 ↗';
+    link.append(title, action);
+
+    const style = document.createElement('style');
+    style.textContent = '@media (min-width: 661px) {.staff-sleep-grid.has-live-sleep {grid-template-columns: repeat(4, minmax(0, 1fr));}}' +
+      '.staff-sleep-card[data-sleep-live="fearx"] {border-inline-start: 3px solid #ffd400; text-decoration: none;}';
+    document.head.append(style);
+    const grid = view.querySelector('.staff-sleep-grid');
+    grid.prepend(link);
+    grid.classList.add('has-live-sleep');
+    view.querySelector('.staff-sleep-heading p').textContent =
+      '피어엑스는 현재 사용 중인 설문입니다. 나머지 세 곳은 미리보기입니다.';
+  }
+
+  new MutationObserver(installFearxSurvey).observe(workspace, {
+    attributes: true,
+    attributeFilter: ['hidden']
+  });
+  installFearxSurvey();
+
   function escapeMarkup(value) {
     return value.replace(/[&<>"']/g, char => ({
       '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'

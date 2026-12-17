@@ -50,6 +50,14 @@ a:focus-visible{outline:3px solid #ffa0a2;outline-offset:5px}
 .gate .go{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #414147;padding-top:16px;font-size:14px;font-weight:800;color:#ddd}
 .gate:hover .go,.gate:focus-visible .go{border-color:rgba(255,255,255,.5);color:#fff}
 .gate .go b{font-size:22px}
+.gate .stretch::after{content:"";position:absolute;inset:0}
+.gate .boards{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.gate .boards span{font-family:Anton,sans-serif;font-style:italic;font-size:15px;letter-spacing:.5px;color:#fa676d;margin-right:4px}
+.gate .boards a{border:1px solid #77777b;padding:6px 12px;font-size:13px;font-weight:800;color:#eee;background:#121215}
+.gate .boards a:hover,.gate .boards a:focus-visible{border-color:#fff;background:#fff;color:#0b0b0d}
+.gate:hover .boards span,.gate:focus-within .boards span{color:#fff}
+.gate:focus-within{background:#d90b13}
+.gate .go{position:relative;z-index:1}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 40px;color:#aaa;font-size:13px}
 footer strong{color:var(--white)}
 @media(max-width:900px){
@@ -81,10 +89,11 @@ footer strong{color:var(--white)}
 </header>
 <main>
   <nav class="gates" aria-label="사이트 들어가기">
-    <a class="gate" href="https://kjp9204-oss.github.io/ControlmyLife/">
-      <div><span class="no">01</span><h2>Control Mylife</h2><p>좋아하는 걸 더 오래, 더 깊이. 공연·애니·영화 글과 소식 전광판.</p></div>
-      <span class="go"><span class="en">CONTROL MYLIFE</span><b aria-hidden="true">→</b></span>
-    </a>
+    <div class="gate">
+      <div><span class="no">01</span><h2><a class="stretch" href="https://kjp9204-oss.github.io/ControlmyLife/">Control Mylife</a></h2><p>좋아하는 걸 더 오래, 더 깊이. 공연·애니·영화 글과 소식 전광판.</p>
+        <div class="boards" aria-label="Control Mylife 전광판"><span>전광판</span><a href="https://kjp9204-oss.github.io/ControlmyLife/#concert">공연 일정</a><a href="https://kjp9204-oss.github.io/ControlmyLife/#anime">애니</a><a href="https://kjp9204-oss.github.io/ControlmyLife/#movie">영화</a><a href="https://kjp9204-oss.github.io/ControlmyLife/concerts/">공연·예매</a><a href="https://kjp9204-oss.github.io/ControlmyLife/esports/">e스포츠</a></div></div>
+      <a class="go" href="https://kjp9204-oss.github.io/ControlmyLife/"><span class="en">CONTROL MYLIFE</span><b aria-hidden="true">→</b></a>
+    </div>
     <a class="gate" href="https://kjp9204-oss.github.io/grand-library/">
       <div><span class="no">02</span><h2>대도서관</h2><p>논문과 한국어 해설, 임상 질문을 함께 읽습니다. 출처와 검토 범위를 나눠 지식을 잇는 곳.</p></div>
       <span class="go"><span class="en">GRAND LIBRARY</span><b aria-hidden="true">→</b></span>
